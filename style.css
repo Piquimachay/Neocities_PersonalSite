@@ -1,9 +1,87 @@
-/* CSS is how you can add style to your website, such as colors, fonts, and positioning of your
-   HTML content. To learn how to do something, just try searching Google for questions like
-   "how to change link color." */
-
 body {
-  background-color: white;
+  background-image: url("https://files.catbox.moe/ybfaq4.svg");
+  background-size:100%;
+  background-repeat: repeat-y;
   color: black;
   font-family: Verdana;
+}
+
+.header {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr 1fr 1fr;
+  grid-template-areas: "menu-1 menu-2 menu-logo menu-3 menu-4";
+  margin: -5px;
+  margin-bottom: 25px;
+}
+
+.menus {
+  padding: 1em;
+  background-color: red;
+  color: white;
+  text-align: center;
+  font-size: 1rem;
+}
+
+.body {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr 1fr;
+  grid-template-rows: 1fr;
+  gap: 1em;
+  margin: 100px;
+  grid-template-areas: 
+  "box-1 box-2 box-2 box-2";
+}
+
+.item {
+  padding: 2em;
+  background-color: blue;
+  color: white;
+  text-align: center;
+  font-size: 2rem;
+}
+
+.post-it {
+  padding: 1rem;
+  transform: skew(5deg,-3deg);
+  width:90%;
+  height: 90%;
+  background-color: #FFFF99;
+  border-top: 4px solid #000000;
+  border-left: 4px solid #000000;
+  border-right: 4px solid #000000;
+  border-bottom: 4px solid #000000;
+}
+
+.feed {
+  padding: 2em;
+  color: white;
+  font-size: 2rem;
+  text-align: center;
+}
+
+.welcome-mat {
+  display: grid;
+  height:auto;
+  margin: -40px;
+  padding: 1rem;
+  border-radius: 255px 15px 225px 15px/15px 225px 15px 255px;
+  background-color: #000000;
+  border: 3px solid white;
+  grid-template-columns: 150px 2fr;
+  grid-template-rows: 150px;
+}
+
+.welcome-mat #tachendofrio {
+  height: 150px;
+}
+
+h1 {
+  font-size: 1.5rem;
+  text-align: left;
+  margin-bottom: -15px;
+}
+
+p {
+  font-size: 1.5rem;
+  text-align: justify;
 }
