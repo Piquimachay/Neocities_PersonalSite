@@ -1,50 +1,25 @@
 body {
-  background-image: url("https://files.catbox.moe/ybfaq4.svg");
+  background: #000000 url("https://files.catbox.moe/efb91l.svg") repeat-y;
   background-size:100%;
-  background-repeat: repeat-y;
-  color: black;
-  font-family: Verdana;
-}
-
-.header {
-  display: grid;
-  grid-template-columns: 1fr 1fr 1fr 1fr 1fr;
-  grid-template-areas: "menu-1 menu-2 menu-logo menu-3 menu-4";
-  margin: -5px;
-  margin-bottom: 25px;
-}
-
-.menus {
-  padding: 1em;
-  background-color: red;
-  color: white;
-  text-align: center;
-  font-size: 1rem;
 }
 
 .body {
   display: grid;
   grid-template-columns: 1fr 1fr 1fr 1fr;
-  grid-template-rows: 1fr;
-  gap: 1em;
+  gap: 50px;
   margin: 100px;
   grid-template-areas: 
-  "box-1 box-2 box-2 box-2";
-}
-
-.item {
-  padding: 2em;
-  background-color: blue;
-  color: white;
-  text-align: center;
-  font-size: 2rem;
+  "post_it welcome_mat welcome_mat welcome_mat"
+  "black_board black_board black_board black_board"
+  "black_board black_board black_board black_board";
 }
 
 .post-it {
   padding: 1rem;
   transform: skew(5deg,-3deg);
+  margin-top: -50px;
   width:90%;
-  height: 90%;
+  height: 120%;
   background-color: #FFFF99;
   border-top: 4px solid #000000;
   border-left: 4px solid #000000;
@@ -52,17 +27,27 @@ body {
   border-bottom: 4px solid #000000;
 }
 
-.feed {
-  padding: 2em;
-  color: white;
-  font-size: 2rem;
+.post-it h1 {
+  color: blue;
+  font-family:marker-bold;
+  font-size: 1.4rem;
   text-align: center;
+}
+
+.post-it a {
+  font-family: marker-normal;
+  text-decoration: none;
+  font-size: 1.4rem;
+}
+
+.post-it li::marker {
+  color: blue;
 }
 
 .welcome-mat {
   display: grid;
+  margin-top: -50px;
   height:auto;
-  margin: -40px;
   padding: 1rem;
   border-radius: 255px 15px 225px 15px/15px 225px 15px 255px;
   background-color: #000000;
@@ -75,13 +60,74 @@ body {
   height: 150px;
 }
 
-h1 {
+.welcome-mat h1 {
+  font-family: Minecraft;
+  color: white;
   font-size: 1.5rem;
   text-align: left;
   margin-bottom: -15px;
 }
 
-p {
-  font-size: 1.5rem;
+.welcome-mat p {
+  font-family: Minecraft;
+  color: white;
+  font-size: 1.4rem;
   text-align: justify;
+}
+
+.blackboard {
+  height: 600px;
+  background-color: #1d420f;
+  border-radius: 255px 15px 225px 15px/15px 225px 15px 255px;
+  background-color: #000000;
+  border: 3px solid white;
+  font-family: chalkboard;
+  font-size: 1.5rem;
+  color: white;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr 1fr;
+  grid-template-areas: 
+  "last_post last_post last_post categories_board"
+  "last_post last_post last_post categories_board"
+  "last_post last_post last_post categories_board";
+}
+
+.categoriesBoard {
+  text-align: center;
+}
+
+#categories {
+  border-radius: 255px 15px 225px 15px/15px 225px 15px 255px;
+  background-color: #000000;
+  border: 3px solid white;
+  font-family: chalkboard;
+  font-size: 1.5rem;
+  color: white;
+  margin: 25px;
+}
+#categories ul {
+  list-style: none;
+  padding: 0;
+}
+
+
+@font-face {
+  font-family: "chalkboard";
+  src: url(https://files.catbox.moe/gvfl5a.ttf);
+}
+
+@font-face {
+  font-family: "Minecraft";
+  src: url(https://files.catbox.moe/sd80fu.ttf);
+}
+
+@font-face {
+  font-family: "marker-bold";
+  src: url(resources/fonts/Marker\ Bold.ttf);
+  font-weight: bold;
+}
+
+@font-face {
+  font-family: "marker-normal";
+  src: url(https://files.catbox.moe/zro62x.ttf);
 }
