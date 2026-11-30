@@ -1,6 +1,28 @@
 body {
   background: #000000 url("https://files.catbox.moe/efb91l.svg") repeat-y;
   background-size:100%;
+  color: white;
+}
+
+#not_found {
+  display: flex; 
+  align-items: center;
+  flex-direction: row;
+  margin-top: 10%;
+  margin-right:  20%;
+  margin-left: 20%;
+}
+
+#not_found img {
+  aspect-ratio: 1/1;
+  overflow: hidden;
+  height: 400px;
+}
+
+#not_found #huh_text {
+  font-family: Minecraft;
+  font-size: 1.5em;
+  margin-left: -5%;
 }
 
 .body {
@@ -76,7 +98,8 @@ body {
 }
 
 .blackboard {
-  height: 600px;
+  height: auto;
+  min-height: 600px;
   background-color: #1d420f;
   border-radius: 255px 15px 225px 15px/15px 225px 15px 255px;
   background-color: #000000;
@@ -110,6 +133,63 @@ body {
   padding: 0;
 }
 
+/* ---------- Last Post ---------- */
+#lastPost {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: auto auto 1fr auto;
+  grid-template-areas:
+    "heading heading"
+    "title   title"
+    "images  resume"
+    "images  resume";
+  column-gap: 2rem;
+  padding: 1rem 2rem;
+}
+
+#lastPostHeading { grid-area: heading; }
+#lastPostTitle   { grid-area: title; }
+#images          { grid-area: images; }
+#lastPostResume  { grid-area: resume; }
+
+#lastPostHeading h1,
+#lastPostTitle h2 {
+  margin: 0.3rem 0;
+}
+
+/* ---------- Polaroids apiladas ---------- */
+#images {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3 / 4;   /* alto del montón; súbelo si quieres más espacio */
+}
+
+.polaroid {
+  position: absolute;
+  top: var(--top);
+  left: var(--left);
+  width: 58%;
+  padding: 3.5%;
+  box-sizing: border-box;
+  background: #ffffff;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.6);
+  transform: rotate(var(--rot));
+  transition: transform 0.25s ease, z-index 0s;
+}
+
+.polaroid img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;     /* recorta la foto para que llene el cuadro */
+  background: #333333;
+}
+
+/* Al pasar el mouse: se endereza, crece y sube al frente */
+.polaroid:hover {
+  transform: rotate(0deg) scale(1.1);
+  z-index: 10;
+}
 
 @font-face {
   font-family: "chalkboard";
