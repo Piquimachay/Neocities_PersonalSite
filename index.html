@@ -4,70 +4,73 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Piquimachay - Home</title>
-    <link href="/style.css" rel="stylesheet" type="text/css" media="all">
+    <link href="css/style.css" rel="stylesheet" type="text/css" media="all">
     <link rel="icon" href="resources/images/head.png">
   </head>
   <body>
-    <div class="body">
-      <div class="post-it" style="grid-area: post_it">
+    <div  id="main">
+      <div  id="sidebar">
+        <div class="container" id="menu">
+          <h1>Links</h1>
+          <details>
+            <summary>About Me</summary>
+            <ul>
+              <li>Games</li>
+            </ul>
+          </details>
+          <details>
+            <summary>Blog</summary>
+            <ul>
+              <li>Games</li>
+            </ul>
+          </details>
+        </div>
+        <div class="post-it">
           <h1>Socials</h1>
           <ul>
             <li><a href="https://www.instagram.com/piquimachay/">Instagram</a></li>
             <li><a href="https://www.tiktok.com/@piquimachay">TikTok</a></li>
           </ul>
       </div>
-      <div class="welcome-mat" style="grid-area: welcome_mat;">
-          <div><img id="tachendofrio" src="resources/images/welcome.png"></div>
-          <div>
-            <h1>Welcome!!</h1>
-            <p>Hi! Welcome to my little corner of the internet. The whole place is still under construction, but you can expect to find 
-              different posts about me and my hobbies in the near future.
-            </p>
-          </div>
       </div>
-      <div class="blackboard" style="grid-area: black_board;">
-        <div id="lastPost" style="grid-area: last_post;">
-          <div id="lastPostHeading"><h1>Last Post</h1></div>
-          <div id="lastPostTitle"><h2>How I built a Roblox map for my friend's birthday</h2></div>
-
-          <div id="images">
-            <!-- Cambia cada src por la URL de tu foto -->
-            <div class="polaroid" style="--top: 0%;  --left: 40%; --rot: 8deg;">
-              <img src="https://files.catbox.moe/33cjb8.png" alt="">
-            </div>
-            <div class="polaroid" style="--top: 20%; --left: 2%;  --rot: -4deg;">
-              <img src="https://files.catbox.moe/s49cuu.png" alt="">
-            </div>
-            <div class="polaroid" style="--top: 38%; --left: 38%; --rot: 3deg;">
-              <img src="https://files.catbox.moe/vrqsvs.png" alt="">
-            </div>
-            <div class="polaroid" style="--top: 56%; --left: 6%;  --rot: -13deg;">
-              <img src="https://files.catbox.moe/ycdhgi.png" alt="">
-            </div>
-          </div>
-        
-          <div id="lastPostResume">
-            <p style="margin-bottom: 10px;">
-              A friend I met in Roblox turned 20 last july and I decided I wanted to give her something for her
-              birthday rgardless of us being thousands of kilometers away. <br>
-              The options were limited so I end up making her a Roblox map filled with things I know she likes. <br>
-              It was WAY harder than I expected, but I did learn many things doing it. If you want to see how did I make
-              the objects in the pictures and many other things click the links below.
+      <div id="screen">
+        <div  class="container" id="welcome_mat">
+          <img src="resources/images/welcome.png">
+          <div>
+            <h1>Welcome!</h1>
+            <p>Hi! Welcome to my little corner of the internet. The whole place is still under construction,
+               but you can expect to find different posts about me and my hobbies in the near future.
             </p>
-            <a href="">Read More</a>
           </div>
         </div>
-        <div class="categoriesBoard"style="grid-area: categories_board;">
-          <div id="categories">
-            <h2>Categories</h2>
-            <ul>
-              <li>Blender</li>
-              <li>Roblox</li>
-              <li>Games</li>
-              <li>Movies</li>
-              <li>Cats</li>
-              <li>Memories</li>
-            </ul>
+        <div  class="container" id="feed">
+          <div id="last_post">
+            <div id="last_post_imgs">
+              <div class="polaroid" style="--top: 0%;  --left: 40%; --rot: 8deg;">
+                <img src="https://files.catbox.moe/33cjb8.png" alt="">
+              </div>
+              <div class="polaroid" style="--top: 20%; --left: 2%;  --rot: -4deg;">
+                <img src="https://files.catbox.moe/s49cuu.png" alt="">
+              </div>
+              <div class="polaroid" style="--top: 38%; --left: 38%; --rot: 3deg;">
+                <img src="https://files.catbox.moe/vrqsvs.png" alt="">
+              </div>
+            </div>
+            <div>
+              <h1>Last Post</h1>
+              <h2>How I built a Roblox map for my friend's birthday</h2>
+              <p>A friend I met in Roblox turned 20 last july and I decided I wanted to give her something for her birthday
+                 rgardless of us being thousands of kilometers away. <br>The options were limited so I end up making her a 
+                 Roblox map filled with things I know she likes.<br> t was WAY harder than I expected, but I did learn many 
+                 things doing it. If you want to see how did I make the objects in the pictures and many other things click
+                  the links below.
+              </p>
+              <a href="">Keep reading</a>
+            </div>
+          </div>
+          <div id="under_construction">
+            <h1> Under construction</h1>
+            <img src="https://files.catbox.moe/oss3dw.png">
           </div>
         </div>
       </div>

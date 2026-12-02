@@ -1,0 +1,31 @@
+body {
+  background: #000000 url("https://files.catbox.moe/8ek5dy.svg") repeat-y;
+  background-size:100%;
+  color: white;
+}
+
+#not_found {
+  display: flex; 
+  align-items: center;
+  flex-direction: row;
+  margin-top: 10%;
+  margin-right:  20%;
+  margin-left: 20%;
+}
+
+#not_found img {
+  aspect-ratio: 1/1;
+  overflow: hidden;
+  height: 400px;
+}
+
+#not_found #huh_text {
+  font-family: Minecraft;
+  font-size: 1.5em;
+  margin-left: -5%;
+}
+
+@font-face {
+  font-family: "Minecraft";
+  src: url(https://files.catbox.moe/sd80fu.ttf);
+}

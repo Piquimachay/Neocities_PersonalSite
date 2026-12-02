@@ -1,0 +1,200 @@
+body {
+  background: #000000 url("https://files.catbox.moe/8ek5dy.svg") repeat-y;
+  background-size:100%;
+  color: white;
+  font-family: chalkboard;
+}
+
+ .container {
+  overflow-x: hidden;
+  background-color: #000000;
+  padding: 1rem;
+  border-radius: 255px 15px 225px 15px/15px 225px 15px 255px;
+  border: 3px solid white;
+  margin-bottom: 15px;
+}
+
+.container::-webkit-scrollbar {
+  width: 0;
+  background: transparent;
+}
+
+.container::-webkit-scrollbar-thumb {
+  background: transparent;
+}
+
+#main {
+  display: flex;
+  flex-direction: row;
+  flex-basis: fit-content;
+  justify-content: center;
+  gap: 2%;
+  margin-left: 5%;
+  margin-right: 5%;
+  margin-top: 25px;
+}
+
+#main #sidebar {
+  display: flex;
+  flex-direction: column;
+  width: 22%;
+}
+
+#main #menu h1{
+  justify-self: center;
+  height: auto;
+  font-size: 2.5rem;
+  margin-top: 0px;
+  margin-bottom: 0px;
+}
+
+#main #menu details{
+  padding: 5px;
+  font-size: 1.5rem;
+}
+
+.post-it {
+    display: flex;
+    flex-direction: column;
+    padding: 1rem;
+    transform: skew(5deg, -3deg);
+    width: 80%;
+    height: auto;
+    background-color: #FFFF99;
+    border-top: 4px solid #000000;
+    border-left: 4px solid #000000;
+    border-right: 4px solid #000000;
+    border-bottom: 4px solid #000000;
+}
+
+.post-it h1 {
+  color: blue;
+  font-family:marker-normal;
+  margin-top: 10px;
+  margin-bottom: 10px;
+  font-size: 1.4rem;
+  text-align: center;
+}
+
+.post-it a {
+  font-family: marker-normal;
+  text-decoration: none;
+  font-size: 1.4rem;
+}
+
+.post-it li::marker {
+  color: blue;
+}
+
+#main #screen {
+  width: 70%;
+}
+
+#welcome_mat {
+  display: flex;
+  height: auto;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  font-family: Minecraft;
+  font-size: 1.2rem;
+}
+#welcome_mat h1{
+  margin-bottom: -10px;
+}
+
+#welcome_mat img{
+  aspect-ratio: 1/1;
+  height: auto;
+  max-height: 200px;
+}
+
+#feed {
+  height: auto;
+}
+
+#last_post {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  font-size: 1.2rem;
+}
+
+#last_post h1 {
+  margin-top: 5px;
+  margin-bottom: 5px;
+}
+
+#last_post h2 {
+  margin-top: 5px;
+  margin-bottom: 5px;
+}
+
+#last_post p {
+  margin-top: 10px;
+  margin-bottom: 5px;
+}
+
+#last_post_imgs {
+  position: relative;
+  width: 100%;                 
+  aspect-ratio: 3 / 4;         
+  container-type: inline-size; 
+  align-items: center;
+}
+
+.polaroid {
+  position: absolute;
+  top: var(--top);
+  left: var(--left);
+  width: 58cqw;
+  padding: 2.5cqw 2.5cqw 9cqw; /* borde inferior más grueso, como una polaroid real */
+  box-sizing: border-box;
+  background: #ffffff;
+  box-shadow: 0 1.5cqw 3cqw rgba(0, 0, 0, 0.6);
+  transform: rotate(var(--rot));
+  transition: transform 0.25s ease;
+}
+
+.polaroid img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  background: #333333;
+}
+
+.polaroid:hover {
+  transform: rotate(0deg) scale(1.1);
+  z-index: 10;
+}
+
+#under_construction {
+  display: flex;
+  flex-direction: column;
+  justify-items: center;
+  text-align: center;
+  font-size: 2rem;
+}
+
+
+@font-face {
+  font-family: "chalkboard";
+  src: url(https://files.catbox.moe/gvfl5a.ttf);
+}
+
+@font-face {
+  font-family: "Minecraft";
+  src: url(https://files.catbox.moe/sd80fu.ttf);
+}
+
+@font-face {
+  font-family: "markerBold";
+  src:url(resources/fonts/MarkerBold.ttf)
+}
+
+@font-face {
+  font-family: "marker-normal";
+  src: url(https://files.catbox.moe/zro62x.ttf);
+}
