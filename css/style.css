@@ -5,7 +5,7 @@ body {
   font-family: chalkboard;
 }
 
- .container {
+.container {
   overflow-x: hidden;
   background-color: #000000;
   padding: 1rem;
@@ -90,58 +90,8 @@ body {
   width: 70%;
 }
 
-#welcome_mat {
-  display: flex;
-  height: auto;
-  flex-direction: row;
-  justify-content: center;
-  align-items: center;
-  font-family: Minecraft;
-  font-size: 1.2rem;
-}
-#welcome_mat h1{
-  margin-bottom: -10px;
-}
-
-#welcome_mat img{
-  aspect-ratio: 1/1;
-  height: auto;
-  max-height: 200px;
-}
-
 #feed {
   height: auto;
-}
-
-#last_post {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 20px;
-  font-size: 1.2rem;
-}
-
-#last_post h1 {
-  margin-top: 5px;
-  margin-bottom: 5px;
-}
-
-#last_post h2 {
-  margin-top: 5px;
-  margin-bottom: 5px;
-}
-
-#last_post p {
-  margin-top: 10px;
-  margin-bottom: 5px;
-}
-
-#last_post_imgs {
-  position: relative;
-  width: 100%;                 
-  aspect-ratio: 3 / 4;         
-  container-type: inline-size; 
-  align-items: center;
 }
 
 .polaroid {
