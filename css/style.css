@@ -1,8 +1,15 @@
+mi-sidebar, mi-footer { display: contents; }
+
 body {
   background: #000000 url("https://files.catbox.moe/8ek5dy.svg") repeat-y;
   background-size:100%;
   color: white;
   font-family: chalkboard;
+}
+
+body h1 {
+  margin-top: 10px;
+  margin-bottom: 10px;
 }
 
 .container {
@@ -40,6 +47,22 @@ body {
   width: 22%;
 }
 
+#sidebar img {
+  filter: drop-shadow(1px 1px 0 white) 
+  drop-shadow(-1px 1px 0 white) 
+  drop-shadow(0 2px 0 white) 
+  drop-shadow(0 -1px 0 white) 
+  drop-shadow(0 1px 1.5px white) 
+  drop-shadow(0 -1px 1.5px white) 
+  drop-shadow(1px -1px 1.5px white) 
+  drop-shadow(-1px -1px 1.5px white);     
+}
+
+#menu div {
+  margin-bottom: 5px;
+  padding: 5px;
+}
+
 #main #menu h1{
   justify-self: center;
   height: auto;
@@ -49,8 +72,13 @@ body {
 }
 
 #main #menu details{
-  padding: 5px;
+  padding: 10px;
   font-size: 1.5rem;
+}
+
+#menu a{
+  color: white;
+  text-decoration: none;
 }
 
 .post-it {
@@ -59,7 +87,7 @@ body {
     padding: 1rem;
     transform: skew(5deg, -3deg);
     width: 80%;
-    height: auto;
+    aspect-ratio: 1/1;
     background-color: #FFFF99;
     border-top: 4px solid #000000;
     border-left: 4px solid #000000;
@@ -70,8 +98,8 @@ body {
 .post-it h1 {
   color: blue;
   font-family:marker-normal;
-  margin-top: 10px;
-  margin-bottom: 10px;
+  margin-top: 0px;
+  margin-bottom: 0px;
   font-size: 1.4rem;
   text-align: center;
 }
@@ -80,6 +108,11 @@ body {
   font-family: marker-normal;
   text-decoration: none;
   font-size: 1.4rem;
+}
+
+.post-it ul {
+  list-style: none;
+  padding: 0px;
 }
 
 .post-it li::marker {
