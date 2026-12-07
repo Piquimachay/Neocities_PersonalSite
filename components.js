@@ -76,5 +76,52 @@ class MiFooter extends HTMLElement {
   }
 }
 
+// ===== Visor ampliado de polaroids =====
+document.addEventListener('DOMContentLoaded', () => {
+  const dialog = document.createElement('dialog');
+  dialog.className = 'polaroid-lightbox';
+  dialog.innerHTML = `
+    <div class="polaroidZoomWrap">
+      <div class="polaroidZoom"><img alt=""></div>
+    </div>`;
+  document.body.appendChild(dialog);
+
+  const zoomImg = dialog.querySelector('img');
+  const zoomFrame = dialog.querySelector('.polaroidZoom');
+
+  function openPolaroid(polaroid) {
+    const img = polaroid.querySelector('img');
+    if (!img) return;
+    zoomImg.src = img.currentSrc || img.src;
+    zoomImg.alt = img.alt;
+    const rot = getComputedStyle(polaroid).getPropertyValue('--rot').trim();
+    zoomFrame.style.setProperty('--rot', rot || '0deg');
+    dialog.showModal();
+  }
+
+  // delegación: funciona con cualquier cantidad de polaroids
+  document.addEventListener('click', (e) => {
+    const polaroid = e.target.closest('.polaroidStatic');
+    if (polaroid) openPolaroid(polaroid);
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Enter') return;
+    const polaroid = e.target.closest?.('.polaroidStatic');
+    if (polaroid) openPolaroid(polaroid);
+  });
+
+  // accesibilidad: poder enfocarlas con teclado
+  document.querySelectorAll('.polaroidStatic').forEach((p) => {
+    p.tabIndex = 0;
+    p.setAttribute('role', 'button');
+  });
+
+  // cerrar al hacer click fuera de la polaroid
+  dialog.addEventListener('click', (e) => {
+    if (!e.target.closest('.polaroidZoom')) dialog.close();
+  });
+});
+
 customElements.define('mi-sidebar', MiSidebar);
 customElements.define('mi-footer', MiFooter);

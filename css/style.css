@@ -30,6 +30,10 @@ body h1 {
   background: transparent;
 }
 
+#warning {
+  background-color: rgb(198, 38, 38);
+}
+
 #main {
   display: flex;
   flex-direction: row;
@@ -126,7 +130,16 @@ body h1 {
 #feed {
   height: auto;
 }
+#feed p{
+  font-size: 1.2rem;
+  text-align: justify;
+  margin: 25px;
+}
 
+#feed a{
+  color: white;
+  font-size: 1.2rem;
+}
 .polaroid {
   position: absolute;
   top: var(--top);
@@ -151,6 +164,84 @@ body h1 {
 .polaroid:hover {
   transform: rotate(0deg) scale(1.1);
   z-index: 10;
+}
+
+.polaroids {
+  display: flex;
+  flex-wrap: wrap;          /* si no caben, bajan a otra fila */
+  gap: 2cqw;
+  justify-content: center;
+  container-type: inline-size;
+  margin-bottom: 15px;
+}
+
+.polaroidStatic {
+  position: relative;
+  flex: 1 1 200px;          /* crecen para repartirse, pero no bajan de ~200px */
+  max-width: 320px;         /* evita que una sola foto se vea gigante */
+  padding: 2.5cqw 2.5cqw 9cqw;
+  box-sizing: border-box;
+  background: #ffffff;
+  box-shadow: 0 1.5cqw 3cqw rgba(0, 0, 0, 0.6);
+  transform: rotate(var(--rot, 0deg));
+  transition: transform 0.25s ease;
+}
+
+.polaroidStatic img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  background: #333333;
+}
+
+.polaroidStatic:hover {
+  transform: rotate(0deg) scale(1.1);
+  z-index: 10;
+}
+
+.polaroidStatic { cursor: zoom-in; }
+
+.polaroid-lightbox {
+  background: transparent;
+  border: none;
+  padding: 0;
+  max-width: none;
+  max-height: none;
+  overflow: visible;
+}
+
+.polaroid-lightbox::backdrop {
+  background: rgba(0, 0, 0, 0.85);
+}
+
+/* contenedor que define las unidades cqw del marco */
+.polaroidZoomWrap {
+  container-type: inline-size;
+  width: min(92vw, 80vh);   /* cabe en pantalla en horizontal y vertical */
+}
+
+.polaroidZoom {
+  padding: 2.5cqw 2.5cqw 9cqw;   /* mismas proporciones que la original */
+  box-sizing: border-box;
+  background: #ffffff;
+  box-shadow: 0 1.5cqw 3cqw rgba(0, 0, 0, 0.6);
+  transform: rotate(var(--rot, 0deg));
+  cursor: zoom-out;
+  animation: polaroid-pop 0.25s ease;
+}
+
+.polaroidZoom img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  background: #333333;
+}
+
+@keyframes polaroid-pop {
+  from { transform: rotate(var(--rot, 0deg)) scale(0.8); opacity: 0; }
+  to   { transform: rotate(var(--rot, 0deg)) scale(1);   opacity: 1; }
 }
 
 #under_construction {
