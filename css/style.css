@@ -12,6 +12,11 @@ body h1 {
   margin-bottom: 10px;
 }
 
+body h2 {
+  margin-top: 10px;
+  margin-bottom: 10px;
+}
+
 .container {
   overflow-x: hidden;
   background-color: #000000;
@@ -140,6 +145,47 @@ body h1 {
   color: white;
   font-size: 1.2rem;
 }
+
+.media-block {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.media-block img {
+  width: var(--img-w, 300px);        /* ancho por defecto, ajustable por imagen */
+  max-width: 100%;
+  height: auto;                      /* respeta la proporción original */
+  aspect-ratio: var(--img-ratio, auto);
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.media-block > div {
+  flex: 1;
+  min-width: 0;         /* evita desbordes por texto largo */
+}
+
+.media-block.reverse {
+  flex-direction: row-reverse;
+}
+
+.video-wrap {
+  flex: 0 0 360px;        /* ancho del video en escritorio */
+  max-width: 100%;
+  aspect-ratio: 16 / 9;
+  border: 3px solid white;
+  border-radius: 40px 6px 35px 6px / 6px 35px 6px 40px;
+  overflow: hidden;       /* recorta el iframe a los bordes redondeados */
+}
+
+.video-wrap iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
 .polaroid {
   position: absolute;
   top: var(--top);
@@ -252,6 +298,102 @@ body h1 {
   font-size: 2rem;
 }
 
+
+/* En escritorio el botón no existe */
+#sidebar-toggle { display: none; }
+
+@media (max-width: 768px) {
+  #sidebar-toggle {
+    display: block;
+    position: fixed;
+    padding: 6px 10px;
+    top: 10px;
+    left: 10px;
+    z-index: 1001;
+    padding: 6px 14px;
+    font-size: 1.4rem;
+    line-height: 1;
+    font-family: inherit;
+    color: white;                 /* makes the ☰ and ✕ white */
+    background-color: #000000;
+    border: 3px solid white;
+    border-radius: 40px 6px 35px 6px / 6px 35px 6px 40px;
+    cursor: pointer;
+  }
+
+  #sidebar-toggle img {
+    display: block;
+    width: 36px;
+    height: 36px;
+    animation: toggle-spin 8s linear infinite,
+               toggle-glow 2s ease-in-out infinite alternate;
+  }
+
+  #main {
+    margin: 0;
+    padding: 40px 10px 10px;   /* espacio arriba para el botón */
+  }
+
+  #main #sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: min(80vw, 300px);
+    box-sizing: border-box;
+    overflow-y: auto;
+    z-index: 1000;
+    background: black;
+    transform: translateX(-100%);
+    transition: transform 0.25s ease;
+  }
+
+  #main #sidebar.open {
+    transform: translateX(0);
+  }
+
+  #main #screen {
+    width: 100%;
+  }
+
+  /* apila los bloques que en escritorio van en fila */
+  #welcome_mat,
+  #last_post {
+    flex-direction: column !important;
+    text-align: center;
+  }
+
+  #last_post_imgs {
+    max-width: 320px;
+  }
+
+  #feed p {
+    margin: 10px;
+  }
+
+  .media-block,
+  .media-block.reverse {
+    flex-direction: column;
+  }
+  
+  .video-wrap {
+    flex: none;
+    width: 100%;
+  }
+}
+
+@keyframes toggle-spin {
+  to { transform: rotate(360deg); }   /* clockwise */
+}
+
+@keyframes toggle-glow {
+  from { filter: drop-shadow(0 0 2px white) drop-shadow(0 0 5px white); }
+  to   { filter: drop-shadow(0 0 5px white) drop-shadow(0 0 12px white); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #sidebar-toggle img { animation: toggle-glow 2s ease-in-out infinite alternate; }
+}
 
 @font-face {
   font-family: "chalkboard";

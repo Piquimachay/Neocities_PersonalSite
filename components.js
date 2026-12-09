@@ -1,6 +1,9 @@
 class MiSidebar extends HTMLElement {
   connectedCallback() {
     this.innerHTML = `
+      <button id="sidebar-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="sidebar">
+        <img src="/resources/images/toggle-icon.png" alt="">
+      </button>
       <div id="sidebar">
         <div>
           <a href="/">
@@ -47,22 +50,30 @@ class MiSidebar extends HTMLElement {
             <details>
               <summary>Sitely</summary>
               <ul>
-                <li><a>Fonts used</a></li>
-                <li><a>Tutorials followed</a></li>
-                <li><a>Took Inspiration from</a></li>
+                <li><a href="/sitely/fonts.html">Fonts used</a></li>
+                <li><a href="/sitely/tutorials-followed.html">Tutorials followed</a></li>
+                <li><a href="/sitely/inspo.html">Took Inspiration from</a></li>
               </ul>
             </details>
           </div>
         </div>
-        <div class="post-it">
-          <h1>Socials</h1>
-          <ul>
-            <li><a href="https://www.instagram.com/piquimachay/" target="_blank">Instagram</a></li>
-            <li><a href="https://www.tiktok.com/@piquimachay" target="_blank">TikTok</a></li>
-          </ul>
-        </div>
       </div>
-    `;
+    `
+    const btn = this.querySelector('#sidebar-toggle');
+    const sidebar = this.querySelector('#sidebar');
+
+    const setOpen = (open) => {
+      sidebar.classList.toggle('open', open);
+      btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    };
+
+    btn.addEventListener('click', () => setOpen(!sidebar.classList.contains('open')));
+
+    // Cierra el menú al tocar un enlace (útil para enlaces con #ancla en la misma página)
+    sidebar.addEventListener('click', (e) => {
+      if (e.target.closest('a')) setOpen(false);
+    });
+    ;
   }
 }
 
